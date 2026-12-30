@@ -8,7 +8,7 @@ export const CartSlice = createSlice({
   },
 
   reducers: {
-    // Add a plant to the cart
+    // Add a new plant to the cart
     addItem: (state, action) => {
       const existingItem = state.items.find(
         (item) => item.name === action.payload.name
@@ -24,7 +24,7 @@ export const CartSlice = createSlice({
       }
     },
 
-    // Remove a plant from the cart
+    // Remove a plant from the cart using its name
     removeItem: (state, action) => {
       state.items = state.items.filter(
         (item) => item.name !== action.payload
@@ -35,17 +35,19 @@ export const CartSlice = createSlice({
     updateQuantity: (state, action) => {
       const { name, quantity } = action.payload;
 
-      const existingItem = state.items.find(
+      const itemToUpdate = state.items.find(
         (item) => item.name === name
       );
 
-      if (existingItem) {
-        existingItem.quantity = quantity;
+      if (itemToUpdate) {
+        itemToUpdate.quantity = quantity;
       }
     },
   },
 });
 
+// Export action creators
 export const { addItem, removeItem, updateQuantity } = CartSlice.actions;
 
+// Export the reducer
 export default CartSlice.reducer;

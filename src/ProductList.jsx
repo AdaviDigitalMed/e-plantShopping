@@ -11,6 +11,16 @@ function ProductList({ onHomeClick,}) {
 
   // Access Redux dispatch
   const dispatch = useDispatch();
+  const handleAddToCart = (plant) => {
+    // Dispatch the selected plant to the Redux cart
+    dispatch(addItem(plant));
+  
+    // Update the addedToCart state
+    setAddedToCart((prevState) => ({
+      ...prevState,
+      [plant.name]: true
+    }));
+  };
 
   // Keep the rest of your existing code here
 
@@ -222,16 +232,6 @@ function ProductList({ onHomeClick,}) {
             ]
         }
     ];
-    const handleAddToCart = (plant) => {
-        // Dispatch the selected plant to the Redux cart
-        dispatch(addItem(plant));
-      
-        // Update the addedToCart state
-        setAddedToCart((prevState) => ({
-          ...prevState,
-          [plant.name]: true
-        }));
-      };
     const styleObj = {
         backgroundColor: '#4CAF50',
         color: '#fff!important',

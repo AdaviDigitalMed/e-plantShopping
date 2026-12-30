@@ -13,19 +13,21 @@ function ProductList({ onHomeClick,}) {
   const dispatch = useDispatch();
   const cart = useSelector(state => state.cart.items);
 
-  const totalQuantity = cart.reduce(
-    (total, item) => total + item.quantity,
-    0
-  );
+  // Calculate total quantity of items in cart
+const calculateTotalQuantity = () => {
+    return CartItems
+      ? CartItems.reduce((total, item) => total + item.quantity, 0)
+      : 0;
+  };
 
-  const handleAddToCart = (plant) => {
+  const handleAddToCart = (product) => {
     // Dispatch the selected plant to the Redux cart
-    dispatch(addItem(plant));
+    dispatch(addItem(product));
   
     // Update the addedToCart state
     setAddedToCart((prevState) => ({
       ...prevState,
-      [plant.name]: true
+      [product.name]: true
     }));
   };
 
@@ -308,7 +310,9 @@ function ProductList({ onHomeClick,}) {
       <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.9 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14h9.45c.75 0 1.41-.41 1.75-1.03L21 7H5.21L4.27 5H1v2h2l3.6 7.59L5.25 17h13.5v-2H7.42l.75-1z" />
     </svg>
 
-    <span className="cart-count">{totalQuantity}</span>
+    <span className="cart-count">
+  {calculateTotalQuantity()}
+</span>
   </a>
 </li></div>
                 </div>
@@ -355,11 +359,11 @@ function ProductList({ onHomeClick,}) {
 
                             {/* Add to Cart Button */}
                             <button
-                              className="product-button"
-                              onClick={() => handleAddToCart(plant)}
-                              disabled={addedToCart[plant.name]}
+                               className="product-button"
+                               onClick={() => handleAddToCart(plant)}
+                               disabled={addedToCart[plant.name]}
                             >
-                              {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
+                               {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
                             </button>
 
                         </div>

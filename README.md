@@ -1,6 +1,5 @@
 # coding-project-template
-
-# 🌿 Paradise Nursery – E-PlantShopping Application
+n
 
 **Paradise Nursery** is a React-based e-commerce shopping application designed to provide customers with a seamless online experience for browsing and purchasing beautiful indoor houseplants.
 
@@ -270,6 +269,10 @@ Founder – Adavi Digital Media Concepts.
 
 GitHub: https://github.com/YOUR_USERNAME
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> cedbce3 (Added modified updated README.md)
 ## 📄 License
 
 This project is developed for educational and demonstration purposes.
@@ -278,4 +281,8 @@ It is available for learning, experimentation, and further development.
 
 ---
 
+<<<<<<< HEAD
 **Paradise Nursery – Bring Nature Into Your Home.** 🌿
+=======
+**Paradise Nursery – Bring Nature Into Your Home.** 🌿
+>>>>>>> cedbce3 (Added modified updated README.md)

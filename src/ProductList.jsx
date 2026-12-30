@@ -1,9 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import './ProductList.css'
+import { useDispatch } from 'react-redux';
+import { addItem } from './CartSlice';
+import './ProductList.css';
 import CartItem from './CartItem';
-function ProductList({ onHomeClick }) {
+function ProductList({ onHomeClick,}) {
     const [showCart, setShowCart] = useState(false);
     const [showPlants, setShowPlants] = useState(false); // State to control the visibility of the About Us page
+    // Track products added to the cart
+  const [addedToCart, setAddedToCart] = useState({});
+
+  // Access Redux dispatch
+  const dispatch = useDispatch();
+
+  // Keep the rest of your existing code here
+
 
     const plantsArray = [
         {
@@ -212,6 +222,16 @@ function ProductList({ onHomeClick }) {
             ]
         }
     ];
+    const handleAddToCart = (plant) => {
+        // Dispatch the selected plant to the Redux cart
+        dispatch(addItem(plant));
+      
+        // Update the addedToCart state
+        setAddedToCart((prevState) => ({
+          ...prevState,
+          [plant.name]: true
+        }));
+      };
     const styleObj = {
         backgroundColor: '#4CAF50',
         color: '#fff!important',
@@ -273,13 +293,67 @@ function ProductList({ onHomeClick }) {
                 </div>
             </div>
             {!showCart ? (
-                <div className="product-grid">
+    <div className="product-grid">
 
+        {plantsArray.map((category, index) => (
+            <div key={index}>
+
+                {/* Display the plant category */}
+                <h1>
+                    <div>{category.category}</div>
+                </h1>
+
+                {/* Display plants within the category */}
+                <div className="product-list">
+
+                    {category.plants.map((plant, plantIndex) => (
+
+                        <div className="product-card" key={plantIndex}>
+
+                            {/* Plant Image */}
+                            <img
+                                className="product-image"
+                                src={plant.image}
+                                alt={plant.name}
+                            />
+
+                            {/* Plant Name */}
+                            <div className="product-title">
+                                {plant.name}
+                            </div>
+
+                            {/* Plant Description */}
+                            <div className="product-description">
+                                {plant.description}
+                            </div>
+
+                            {/* Plant Cost */}
+                            <div className="product-cost">
+                                {plant.cost}
+                            </div>
+
+                            {/* Add to Cart Button */}
+                            <button
+                              className="product-button"
+                              onClick={() => handleAddToCart(plant)}
+                              disabled={addedToCart[plant.name]}
+                            >
+                              {addedToCart[plant.name] ? 'Added to Cart' : 'Add to Cart'}
+                            </button>
+
+                        </div>
+
+                    ))}
 
                 </div>
-            ) : (
-                <CartItem onContinueShopping={handleContinueShopping} />
-            )}
+
+            </div>
+        ))}
+
+    </div>
+) : (
+    <CartItem onContinueShopping={handleContinueShopping} />
+)}
         </div>
     );
 }

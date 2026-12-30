@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useSelector, useDispatch } from 'react-redux';
 import { addItem } from './CartSlice';
 import './ProductList.css';
 import CartItem from './CartItem';
@@ -11,6 +11,13 @@ function ProductList({ onHomeClick,}) {
 
   // Access Redux dispatch
   const dispatch = useDispatch();
+  const cart = useSelector(state => state.cart.items);
+
+  const totalQuantity = cart.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   const handleAddToCart = (plant) => {
     // Dispatch the selected plant to the Redux cart
     dispatch(addItem(plant));
@@ -289,7 +296,21 @@ function ProductList({ onHomeClick,}) {
                 </div>
                 <div style={styleObjUl}>
                     <div> <a href="#" onClick={(e) => handlePlantsClick(e)} style={styleA}>Plants</a></div>
-                    <div> <a href="#" onClick={(e) => handleCartClick(e)} style={styleA}><h1 className='cart'><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" id="IconChangeColor" height="68" width="68"><rect width="156" height="156" fill="none"></rect><circle cx="80" cy="216" r="12"></circle><circle cx="184" cy="216" r="12"></circle><path d="M42.3,72H221.7l-26.4,92.4A15.9,15.9,0,0,1,179.9,176H84.1a15.9,15.9,0,0,1-15.4-11.6L32.5,37.8A8,8,0,0,0,24.8,32H8" fill="none" stroke="#faf9f9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" id="mainIconPathAttribute"></path></svg></h1></a></div>
+                    <div> <li>
+  <a href="#" onClick={handleCartClick}>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      fill="white"
+      viewBox="0 0 24 24"
+    >
+      <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2s.9 2 1.99 2 2-.9 2-2-.9-2-2-2zM7.16 14h9.45c.75 0 1.41-.41 1.75-1.03L21 7H5.21L4.27 5H1v2h2l3.6 7.59L5.25 17h13.5v-2H7.42l.75-1z" />
+    </svg>
+
+    <span className="cart-count">{totalQuantity}</span>
+  </a>
+</li></div>
                 </div>
             </div>
             {!showCart ? (
